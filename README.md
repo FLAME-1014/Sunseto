@@ -2,6 +2,8 @@
 
 虚构的日本住宅太阳能与储能品牌 Sunseto 的滚动叙事落地页。Vite + TypeScript + Three.js，页面正文在构建时由配置生成，不开脚本也能读完全部内容。
 
+线上地址：https://flame-1014.github.io/Sunseto/
+
 ## 命令
 
 ```bash
@@ -11,7 +13,7 @@ npm run check      # 类型检查 + 测试 + 构建，和合并前自动检查�
 npm run build      # 产物在 dist/
 ```
 
-合并请求和推送到 `main` 时，`.github/workflows/ci.yml` 会自动跑类型检查、测试和构建。
+合并请求和推送到 `main` 时，`.github/workflows/ci.yml` 会自动跑类型检查、测试和构建；推送到 `main` 的构建通过后会发布到上面的线上地址（GitHub Pages）。构建用相对路径引用资源，放在任何子路径下都能打开。
 
 ## 改内容
 

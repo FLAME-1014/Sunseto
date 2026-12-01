@@ -13,6 +13,8 @@ function staticPage(): Plugin {
 }
 
 export default defineConfig({
+  // relative asset URLs, so the build works from any sub-path (GitHub Pages serves it under /Sunseto/)
+  base: './',
   plugins: [staticPage()],
   build: { target: 'es2022', assetsInlineLimit: 0, chunkSizeWarningLimit: 900 },
 });
