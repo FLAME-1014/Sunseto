@@ -1,6 +1,6 @@
 /** The three engravings of "Why now": a calm Kyoto street, the same street in a storm, roofs at sunrise. */
 import { machiya, pagoda, pole, roofAbove } from './buildings';
-import { fill, glow, ground, hatch, inkA, makePen, poly, rain, rings, skyLines, stroke, type Pen } from './pen';
+import { fill, glow, ground, hatch, inkA, makePen, poly, rain, rings, skyLines, stroke, withBox, type Pen } from './pen';
 
 /** a cloud of fine dots, for blossom and foliage */
 export function stipple(p: Pen, cx: number, cy: number, rx: number, ry: number, n: number, alpha: number, color = p.ink) {
@@ -109,6 +109,7 @@ export function etchRain(ctx: CanvasRenderingContext2D, w: number, h: number) {
   brolly.moveTo(fx - fh * 0.32, fy - fh * 0.66);
   brolly.quadraticCurveTo(fx, fy - fh * 1.08, fx + fh * 0.32, fy - fh * 0.66);
   brolly.closePath();
+  withBox(brolly, fx - fh * 0.32, fy - fh * 0.87, fx + fh * 0.32, fy - fh * 0.66);
   fill(p, brolly, '#0e0c18');
   hatch(p, brolly, 90, 2.2, 0.34);
   stroke(p, brolly, 0.55);

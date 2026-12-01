@@ -1,5 +1,5 @@
 /** The engraved tea room behind the consultation call, and the sunrise behind "How it works". */
-import { fill, glow, ground, hatch, inkA, makePen, poly, rings, skyLines, stroke, type Pen } from './pen';
+import { fill, glow, ground, hatch, inkA, makePen, poly, rings, skyLines, stroke, withBox, type Pen } from './pen';
 
 /** rows of overlapping wave arcs, the seigaiha pattern of a kimono */
 function seigaiha(p: Pen, path: Path2D, x0: number, y0: number, x1: number, y1: number, size: number, alpha: number) {
@@ -33,6 +33,7 @@ function sitter(p: Pen, x: number, base: number, H: number, bun: boolean, patter
   body.quadraticCurveTo(x + H * 0.3, base - H * 0.1, x + H * 0.22, sh + H * 0.2);
   body.quadraticCurveTo(x + H * 0.2, sh, x + H * 0.06, sh - H * 0.02);
   body.closePath();
+  withBox(body, x - H * 0.34, sh - H * 0.02, x + H * 0.34, base);
   fill(p, body, '#101a3e');
   if (pattern === 'waves') seigaiha(p, body, x - H * 0.35, sh, x + H * 0.35, base, H * 0.07, 0.5);
   else {
@@ -47,6 +48,7 @@ function sitter(p: Pen, x: number, base: number, H: number, bun: boolean, patter
   const head = new Path2D();
   head.ellipse(x, sh - H * 0.11, H * 0.075, H * 0.09, 0, 0, Math.PI * 2);
   if (bun) head.ellipse(x, sh - H * 0.21, H * 0.05, H * 0.04, 0, 0, Math.PI * 2);
+  withBox(head, x - H * 0.075, sh - H * 0.25, x + H * 0.075, sh - H * 0.02);
   fill(p, head, '#070b1c');
   hatch(p, head, 80, Math.max(1.5, H * 0.006), 0.45);
   stroke(p, head, 0.6);
@@ -116,6 +118,7 @@ export function etchRoom(ctx: CanvasRenderingContext2D, w: number, h: number) {
   }
   const pot = new Path2D();
   pot.arc(w * 0.5, h * 0.7, w * 0.022, Math.PI, 0);
+  withBox(pot, w * 0.478, h * 0.7 - w * 0.022, w * 0.522, h * 0.7);
   fill(p, pot, '#0a1230');
   hatch(p, pot, 90, 2, 0.5);
   stroke(p, pot, 0.8);
