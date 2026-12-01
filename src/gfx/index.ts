@@ -46,11 +46,6 @@ export async function startGfx(engine: ScrollEngine, opts: { reduced: boolean; w
     }
     kick();
   }, { rootMargin: '15% 0px' });
-  for (const s of slots) {
-    sized.observe(s.el);
-    seen.observe(s.el);
-  }
-
   const etch = import('./etch/index');
   let gl: typeof import('./gl') | null = null;
   let shared: import('./gl').Shared | null = null;
@@ -172,6 +167,11 @@ export async function startGfx(engine: ScrollEngine, opts: { reduced: boolean; w
     });
   };
 
+  // observe only now: their first callbacks call kick(), which must exist by then
+  for (const s of slots) {
+    sized.observe(s.el);
+    seen.observe(s.el);
+  }
   engine.onFrame(kick);
   document.addEventListener('visibilitychange', kick);
   document.addEventListener('sunseto:redraw', kick);

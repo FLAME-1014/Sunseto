@@ -51,7 +51,7 @@ export const LOOKS: Record<string, Look> = {
   hero: {
     sky: 'golden', sunAz: 196, sunEl: 7, sun: ['#ffc49a', 2.4], hemi: ['#f3c4bc', '#3a2630', 1.25], fog: ['#e7b4a4', 0.0065], exposure: 1.0,
     shoji: 1.3, lanterns: 2.4, windows: 1,
-    cam: { from: [-0.6, 2.0, 17.8], to: [-0.6, 3.6, 14.2], look: [-0.4, 3.9, 0], lookTo: [-0.4, 4.6, 0], fov: 37 },
+    cam: { from: [-0.4, 2.1, 22.5], to: [-0.4, 3.4, 18.5], look: [-0.2, 4.0, 0], lookTo: [-0.2, 4.6, 0], fov: 36 },
     narrow: { from: [3.6, 2.4, 15.5], to: [3.6, 3.6, 13.5], look: [3.4, 4.6, 0], fov: 58 },
   },
   'home-dusk': {

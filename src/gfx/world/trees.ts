@@ -5,7 +5,7 @@ import { rng } from '../../model/math';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const bark = new THREE.MeshStandardMaterial({ color: '#3a2620', roughness: 0.95 });
-const PINKS = ['#f6c0cd', '#eea3b8', '#f9d3db', '#e78fa8', '#f3b2c2', '#fbe2e6'].map((c) => new THREE.Color(c));
+const PINKS = ['#f7c6c9', '#f1aeb4', '#fad6d2', '#eb9aa4', '#f5bdb8', '#fde3dc'].map((c) => new THREE.Color(c));
 
 function segment(from: THREE.Vector3, to: THREE.Vector3, r0: number, r1: number) {
   const len = from.distanceTo(to);
@@ -46,19 +46,21 @@ export function sakura(seed: number, scale = 1, spread = 1) {
   trunk.castShadow = true;
   group.add(trunk);
 
-  const count = tips.length * 5;
+  // many small clusters rather than a few big ones, so the crown reads as blossom, not as balls
+  const per = 22;
+  const count = tips.length * per;
   const blossom = new THREE.InstancedMesh(
     new THREE.IcosahedronGeometry(1, 1),
-    new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.8, emissive: '#5c2232', emissiveIntensity: 0.35 }),
+    new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.8, emissive: '#6a2c30', emissiveIntensity: 0.3 }),
     count,
   );
   const m = new THREE.Matrix4();
   const q = new THREE.Quaternion();
   let k = 0;
   for (const t of tips)
-    for (let i = 0; i < 5; i++) {
-      const s = (0.32 + r() * 0.36) * t.s;
-      const off = new THREE.Vector3(r() - 0.5, (r() - 0.35) * 0.8, r() - 0.5).multiplyScalar(1.1);
+    for (let i = 0; i < per; i++) {
+      const s = (0.09 + r() * 0.12) * t.s;
+      const off = new THREE.Vector3(r() - 0.5, (r() - 0.35) * 0.8, r() - 0.5).multiplyScalar(1.5);
       q.setFromEuler(new THREE.Euler(r() * 3, r() * 3, r() * 3));
       m.compose(t.p.clone().add(off), q, new THREE.Vector3(s * (1 + r() * 0.4), s * 0.8, s));
       blossom.setMatrixAt(k, m);

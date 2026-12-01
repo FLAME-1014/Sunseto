@@ -26,7 +26,7 @@ const NIGHT: Palette = { top: '#0a0c2a', mid: '#221a46', low: '#4c3462', sun: '#
 const VARIANTS: Record<Variant, Palette & { horizon: number; sunX: number; sunY: [number, number]; sunR: number; clouds: number; grain: number }> = {
   phone: { top: '#3a2a6e', mid: '#b4508a', low: '#ff9c5a', sun: '#ffbe6a', deep: '#2a1640', glow: 0.9, stars: 0, horizon: 0.36, sunX: 0.5, sunY: [0.04, 0.0], sunR: 0.11, clouds: 0.25, grain: 0.02 },
   price: { ...DUSK, horizon: 0.35, sunX: 0.5, sunY: [-0.05, -0.05], sunR: 0, clouds: 0.35, grain: 0.04 },
-  footer: { top: '#7c6a8e', mid: '#d8a08c', low: '#fcdaa8', sun: '#ffe6b6', deep: '#2e1d33', glow: 1.0, stars: 0, horizon: 0.43, sunX: 0.668, sunY: [0.11, 0.045], sunR: 0.026, clouds: 0.8, grain: 0.015 },
+  footer: { top: '#7a6a90', mid: '#d49a8a', low: '#f2b47c', sun: '#ffe2b0', deep: '#2e1d33', glow: 1.0, stars: 0, horizon: 0.475, sunX: 0.668, sunY: [0.13, 0.075], sunR: 0.026, clouds: 0.8, grain: 0.015 },
 };
 
 export function createSea(variant: Variant): GLView {

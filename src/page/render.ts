@@ -208,7 +208,7 @@ function letters(S: Site) {
   const L = S.letters;
   const cards = L.items.map((l, i) => {
     const zip = l.postcode.split('').map((ch) => (ch === '-' ? '<b></b>' : `<i>${ch}</i>`)).join('');
-    return `<li><article class="hagaki" data-slot="sunseto-story-card" style="--rot:${l.tilt}deg;--ink:${l.ink}" data-depth="${[0.6, 1, 1.4][i]}">
+    return `<li><article class="hagaki" data-slot="sunseto-story-card" style="--rot:${l.tilt}deg;--card-ink:${l.ink}" data-depth="${[0.6, 1, 1.4][i]}">
 <div class="hk-top" aria-hidden="true"><div class="hk-stamp">${stamp(l.stamp, l.ink, `st-${i}`)}<span class="band"><span>${esc(L.stampBand[0])}</span><span>${esc(L.stampBand[1])}</span></span></div>
 <div class="hk-mark">${postmark(l.postmark[0], l.postmark[1], l.postmark[2], `pm-${i}`, l.ink)}</div>
 <div class="hk-zip">${zip}</div></div>
@@ -278,7 +278,7 @@ function footer(S: Site) {
     l.href ? `<li><a class="${cls}" href="${esc(l.href)}">${esc(l.label)}</a></li>` : `<li><span class="${cls}">${esc(l.label)}</span></li>`;
   return `<footer id="footer" data-nav="light">
 ${view('sea-footer', 'sunseto-sunset-sea', '', '')}
-<div class="f-art" aria-hidden="true">${fuji()}${torii()}${pine()}${birds()}</div>
+<div class="f-art" aria-hidden="true">${fuji()}${torii()}${torii("torii refl")}${pine()}${birds()}</div>
 <div class="scrim" aria-hidden="true"></div>
 <div class="fcontent">
 <div class="flogo">${logoMark('f-mark', { light: true })}<span class="word">${esc(S.brand.wordmark)}</span>${seal(S.brand.seal, 'seal f-seal')}</div>

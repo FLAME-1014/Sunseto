@@ -4,14 +4,16 @@
   top: clamp(10px, 2.4vh, 22px);
   left: 50%;
   z-index: 100;
-  width: clamp(600px, 48.4vw, 780px);
+  /* never narrower than its contents, so the call to action is never cut off */
+  width: max-content;
+  min-width: clamp(600px, 48.4vw, 780px);
   transform: translateX(-50%);
 }
 
 .nav-pill {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.6vw, 24px);
+  gap: clamp(10px, 1.2vw, 22px);
   height: 50px;
   padding: 0 6px 0 16px;
   border-radius: 16px;
@@ -66,12 +68,12 @@
 .primary ul {
   display: flex;
   justify-content: center;
-  gap: clamp(14px, 1.55vw, 24px);
+  gap: clamp(12px, 1.3vw, 22px);
 }
 
 .primary a {
   position: relative;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
@@ -97,6 +99,7 @@
 }
 
 .nav-cta {
+  flex: none;
   position: relative;
   display: inline-flex;
   align-items: center;

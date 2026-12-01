@@ -229,8 +229,8 @@ export function fuji() {
 <path d="M0 140C120 120 200 70 262 22c10-8 22-12 38-12s28 4 38 12c62 48 142 98 262 118z" fill="url(#fj)"/><path d="M262 22c10-8 22-12 38-12s28 4 38 12l-14 10-10-6-14 9-12-8-12 7z" fill="#f3d6d0" opacity=".45"/></svg>`;
 }
 
-export function torii() {
-  return `<svg class="torii" viewBox="0 0 240 230" aria-hidden="true" focusable="false"><g fill="#1c1018">
+export function torii(cls = "torii") {
+  return `<svg class="${cls}" viewBox="0 0 240 230" aria-hidden="true" focusable="false"><g fill="#1c1018">
 <path d="M0 20C60 30 180 30 240 20l-4 14C180 42 60 42 4 34z"/><rect x="18" y="52" width="204" height="12"/><rect x="113" y="34" width="14" height="20"/>
 <path d="M52 36h16l6 194h-28z"/><path d="M172 36h16l6 194h-28z" transform="translate(-4 0)"/>
 <rect x="40" y="200" width="40" height="6"/><rect x="160" y="200" width="40" height="6"/></g></svg>`;

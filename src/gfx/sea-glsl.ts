@@ -47,10 +47,12 @@ void main(){
     float far = smoothstep(0.0, 0.55, dy / uHorizon);
     vec3 refl = skyAt(dy * (0.6 + w * 0.7)) * 0.86;
     col = mix(refl, uSeaDeep, far * 0.88);
-    float spread = max(uSunR, 0.03) * 1.15 + dy * 0.5;
+    float spread = max(uSunR, 0.03) * 1.15 + dy * 0.2;
     float column = exp(-pow(sx / spread, 2.0));
-    float sparkle = smoothstep(0.58, 0.9, w2 * 0.6 + w * 0.62);
-    col += uSunCol * uGlow * column * (0.22 + sparkle * 1.35) * (1.0 - far * 0.55);
+    float sparkle = smoothstep(0.64, 0.95, w2 * 0.75 + w * 0.45);
+    // glitter lives out on the water; close to the viewer the waves are too broad to sparkle
+    float nearFade = 1.0 - smoothstep(0.12, 0.55, dy / uHorizon);
+    col += uSunCol * uGlow * column * (0.12 + sparkle * 1.2 * nearFade) * (1.0 - far * 0.55);
     col += (w - 0.5) * 0.09 * (1.0 - far * 0.7) * (0.4 + uGlow);
     col += uSunCol * 0.18 * exp(-dy * 90.0) * uGlow;
   }
