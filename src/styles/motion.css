@@ -1,0 +1,79 @@
+/*
+ * Bindings for the scroll engine's custom properties. Every fallback is the resting state,
+ * so without scripts (or with reduced motion) the page shows its final composition.
+ */
+
+/* hero plays in once on load */
+.js:not(.rm) #hero .line > span {
+  animation: line-in 1.3s var(--ease) both;
+}
+
+.js:not(.rm) #hero h1 .line:nth-child(2) > span {
+  animation-delay: 0.1s;
+}
+
+.js:not(.rm) #hero .lede .line > span {
+  animation-delay: 0.32s;
+}
+
+.js:not(.rm) #hero .lede .line:nth-child(2) > span {
+  animation-delay: 0.4s;
+}
+
+.js:not(.rm) .hero-copy .eyebrow,
+.js:not(.rm) .hero-copy .roof-form,
+.js:not(.rm) .hero-info,
+.js:not(.rm) .hero-rect {
+  animation: fade-in 1.4s var(--ease) 0.45s both;
+}
+
+@keyframes line-in {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.hero-copy {
+  transform: translate3d(0, calc(var(--hp, 0) * -90px), 0);
+}
+
+.hero-rect,
+.hero-info {
+  translate: 0 calc(var(--hp, 0) * -150px);
+}
+
+[data-reveal-fade] {
+  opacity: var(--fade, 1);
+  transform: translate3d(0, calc((1 - var(--fade, 1)) * 18px), 0);
+}
+
+.sc {
+  transition: opacity 0.3s;
+}
+
+.orn > div,
+.s1-orn > div {
+  transform: translate3d(0, var(--fl, 0px), 0) rotate(var(--flr, 0deg));
+}
+
+.pocket .pocket-phone {
+  transform: translate3d(0, var(--par, 0px), 0) rotate(-7deg);
+}
+
+.why-item .frame .view {
+  transform: scale(calc(1.1 - var(--wp, 1) * 0.1));
+}
+
+.hiw-card .txt {
+  opacity: min(1, calc(var(--pin, 1) * 6 + 0.25));
+}
+
+.sheet.top {
+  opacity: var(--chip, 1);
+}
